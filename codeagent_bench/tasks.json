@@ -1,0 +1,122 @@
+[
+  {
+    "task_id": "PY-001",
+    "function": "calculate_average",
+    "issue": "Calculate the arithmetic mean, including negative numbers. Return 0 for an empty list.",
+    "buggy_code": "def calculate_average(numbers):\n    return sum(abs(x) for x in numbers) / len(numbers)\n"
+  },
+  {
+    "task_id": "PY-002",
+    "function": "is_palindrome",
+    "issue": "Return True when text is a palindrome, ignoring case, spaces and punctuation.",
+    "buggy_code": "def is_palindrome(text):\n    return text == text[::-1]\n"
+  },
+  {
+    "task_id": "PY-003",
+    "function": "safe_divide",
+    "issue": "Divide a by b. Return None when b is zero; otherwise return the quotient.",
+    "buggy_code": "def safe_divide(a, b):\n    return a / b\n"
+  },
+  {
+    "task_id": "PY-004",
+    "function": "flatten_list",
+    "issue": "Flatten a nested list of arbitrary depth into a single list, preserving order.",
+    "buggy_code": "def flatten_list(items):\n    result = []\n    for item in items:\n        if isinstance(item, list) and item and all(not isinstance(x, list) for x in item):\n            result.extend(item)\n        else:\n            result.append(item)\n    return result\n"
+  },
+  {
+    "task_id": "PY-005",
+    "function": "unique_preserve_order",
+    "issue": "Return unique items while preserving their first occurrence order.",
+    "buggy_code": "def unique_preserve_order(items):\n    return list(set(items))\n"
+  },
+  {
+    "task_id": "PY-006",
+    "function": "count_words",
+    "issue": "Count words case-insensitively; punctuation should not create separate words.",
+    "buggy_code": "def count_words(text):\n    return len(text.split(' '))\n"
+  },
+  {
+    "task_id": "PY-007",
+    "function": "merge_dicts",
+    "issue": "Merge two dictionaries; values from the second dictionary override the first.",
+    "buggy_code": "def merge_dicts(first, second):\n    first.update(second)\n    return first\n"
+  },
+  {
+    "task_id": "PY-008",
+    "function": "median",
+    "issue": "Return the median of a numeric list; do not mutate the input. Return None for empty input.",
+    "buggy_code": "def median(values):\n    values.sort()\n    n = len(values)\n    return values[n // 2]\n"
+  },
+  {
+    "task_id": "PY-009",
+    "function": "is_anagram",
+    "issue": "Check whether two strings are anagrams, ignoring spaces and case.",
+    "buggy_code": "def is_anagram(a, b):\n    return sorted(a) == sorted(b)\n"
+  },
+  {
+    "task_id": "PY-010",
+    "function": "chunk_list",
+    "issue": "Split a list into chunks of size n. Reject n <= 0 with ValueError.",
+    "buggy_code": "def chunk_list(items, n):\n    return [items[i:i+n] for i in range(0, len(items), n)]\n"
+  },
+  {
+    "task_id": "PY-011",
+    "function": "second_largest",
+    "issue": "Return the second-largest distinct number, or None if it does not exist.",
+    "buggy_code": "def second_largest(nums):\n    return sorted(nums)[-2]\n"
+  },
+  {
+    "task_id": "PY-012",
+    "function": "remove_vowels",
+    "issue": "Remove English vowels from a string, preserving the case of remaining characters.",
+    "buggy_code": "def remove_vowels(text):\n    return ''.join(ch for ch in text if ch not in 'aeiou')\n"
+  },
+  {
+    "task_id": "PY-013",
+    "function": "safe_get",
+    "issue": "Return nested dictionary value for a list of keys; return default if any key is missing.",
+    "buggy_code": "def safe_get(data, keys, default=None):\n    current = data\n    for key in keys:\n        current = current[key]\n    return current\n"
+  },
+  {
+    "task_id": "PY-014",
+    "function": "is_sorted",
+    "issue": "Return True if a sequence is sorted in non-decreasing order.",
+    "buggy_code": "def is_sorted(values):\n    return values == sorted(values) and len(values) > 1\n"
+  },
+  {
+    "task_id": "PY-015",
+    "function": "transpose",
+    "issue": "Transpose a rectangular matrix. Return [] for an empty matrix.",
+    "buggy_code": "def transpose(matrix):\n    return [list(row) for row in zip(*matrix[:-1])]\n"
+  },
+  {
+    "task_id": "PY-016",
+    "function": "factorial",
+    "issue": "Return n factorial; reject negative integers with ValueError; factorial(0) is 1.",
+    "buggy_code": "def factorial(n):\n    if n == 0: return 0\n    result = 1\n    for i in range(1,n): result *= i\n    return result\n"
+  },
+  {
+    "task_id": "PY-017",
+    "function": "group_by_parity",
+    "issue": "Return a dictionary with even and odd lists, preserving input order.",
+    "buggy_code": "def group_by_parity(nums):\n    return {'even':[n for n in nums if n % 2], 'odd':[n for n in nums if n % 2 == 0]}\n"
+  },
+  {
+    "task_id": "PY-018",
+    "function": "slugify",
+    "issue": "Convert text to a lowercase hyphen-separated slug; remove punctuation and trim hyphens.",
+    "buggy_code": "import re\ndef slugify(text):\n    return re.sub(r'\\s+', '-', text.lower())\n"
+  },
+  {
+    "task_id": "PY-019",
+    "function": "running_total",
+    "issue": "Return cumulative sums. Example [1,2,3] -> [1,3,6].",
+    "buggy_code": "def running_total(nums):\n    result=[]\n    total=0\n    for n in nums:\n        total=n\n        result.append(total)\n    return result\n"
+  },
+  {
+    "task_id": "PY-020",
+    "function": "validate_password",
+    "issue": "Return True if password has at least 8 chars, one uppercase, one lowercase and one digit.",
+    "buggy_code": "def validate_password(password):\n    return len(password) >= 8 and password.isalnum()\n"
+  }
+]
